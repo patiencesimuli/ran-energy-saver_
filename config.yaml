@@ -1,0 +1,61 @@
+# All the settings in one place. Change a number here, re-run the step, and the results update.
+
+paths:
+  data: data                 # where prepare_data.py saved data/processed/
+  results: results           # charts, tables and logs
+  models: models             # trained models used by the forecast service
+
+split:
+  test_days: 14              # the last 2 weeks are the test weeks
+
+features:
+  lags: [1, 2, 3, 24, 168]   # hours back: 1 h, 2 h, 3 h, same hour yesterday, same hour last week
+  rolling: [3, 24, 168]      # rolling averages over the last 3 h, 24 h and 168 h (one week)
+
+lightgbm:
+  objective: l1          # train on absolute error, which is what WAPE measures
+  n_estimators: 600
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 20
+  subsample: 0.8
+  subsample_freq: 1
+  colsample_bytree: 0.8
+  verbose: -1
+
+horizons: [1, 2, 3, 4, 5, 6]  # hours ahead to forecast
+cv:
+  folds: 4                    # rolling-origin folds inside the last 2 weeks
+  horizons: [1, 3, 6]
+
+# Each square is treated as one site with two cells:
+#   a coverage cell that never sleeps, and a capacity cell that can sleep in quiet hours.
+site:
+  peak_utilisation: 0.8       # in the busiest training hour, the site is 80% full
+  coverage_share: 0.5         # the coverage cell alone can carry 50% of the site's capacity
+
+policy:
+  sleep_threshold: 0.30       # capacity cell may sleep when forecast load < 30% of site capacity...
+  min_quiet_hours: 2          # ...for this many forecast hours in a row
+  wake_margin: 0.05           # wake when forecast load rises above sleep_threshold + this margin
+  guard: true                 # also wake at once if real load gets close to what the coverage cell can carry
+  guard_level: 0.9            # "close" = 90% of the coverage cell's capacity
+
+# Power per cell, from the EARTH power model (Auer et al., IEEE Wireless Communications, 2011):
+#   P = n_trx * (p0 + delta_p * p_max * load)     when on
+#   P = n_trx * p_sleep                           when asleep
+power:
+  n_trx: 2
+  p0: 130.0                   # W, power at zero load
+  delta_p: 4.7                # slope of the load-dependent part
+  p_max: 20.0                 # W, max RF output per transceiver
+  p_sleep: 75.0               # W, power while asleep
+  calibration_file: results/power_calibration.json   # written by viavi_power.py; used if it exists
+
+energy_curve:
+  thresholds: [0.05, 0.08, 0.10, 0.12, 0.15, 0.18, 0.20, 0.22, 0.25, 0.28, 0.30, 0.35, 0.40, 0.45]
+  risk_budget_pct: 0.5        # operating point = most energy saved with at most 0.5% of traffic at risk
+
+service:
+  host: 0.0.0.0
+  port: 8000

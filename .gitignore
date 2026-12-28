@@ -1,0 +1,12 @@
+# data is too big for GitHub; anyone can rebuild it with prepare_data.py
+data/
+data_fake/
+results_fake/
+models_fake/
+config_fake.yaml
+models/*.pt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+linkedin_fake/
+linkedin/

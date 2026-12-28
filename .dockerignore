@@ -1,0 +1,8 @@
+data/
+data_fake/
+results/
+results_fake/
+models_fake/
+.git/
+__pycache__/
+*.pyc
