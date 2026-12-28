@@ -1,0 +1,60 @@
+{
+  "lightgbm": {
+    "wape_1h_pct": 8.67,
+    "baseline_wape_pct": 14.84,
+    "error_cut_vs_baseline_pct": 41.57681940700808,
+    "squares_beaten_pct": 99.0,
+    "wape_6h_pct": 12.9,
+    "top_feature": "lag_1"
+  },
+  "cross_validation": {
+    "lgbm_wape_1h_pct": 8.28,
+    "lgbm_wape_3h_pct": 10.91,
+    "lgbm_wape_6h_pct": 11.91,
+    "baseline_wape_1h_pct": 14.44,
+    "baseline_wape_3h_pct": 14.44,
+    "baseline_wape_6h_pct": 14.44
+  },
+  "sleep_policy": {
+    "threshold": 0.3,
+    "energy_saved_all_pct": 7.15609297582761,
+    "median_sleep_hours_pct": 31.07638888888889,
+    "squares_with_any_risk": 13,
+    "forecast": "lgbm"
+  },
+  "energy": {
+    "power_model": "EARTH",
+    "operating_threshold": 0.45,
+    "energy_saved_pct": 10.970365921397264,
+    "traffic_at_risk_pct": 0.13126596532326948,
+    "sleep_hours_pct": 64.6736111111111,
+    "baseline_energy_saved_pct": 10.43569210649402,
+    "baseline_traffic_at_risk_pct": 0.1737330807020027,
+    "perfect_energy_saved_pct": 10.978953864355212,
+    "kwh_per_site_year": 625.2817183957411,
+    "test_days": 12.0
+  },
+  "replay_loop": {
+    "1276": {
+      "energy_saved_pct": 13.228144807245668,
+      "traffic_at_risk_pct": 0.0,
+      "sleep_hours_pct": 72.91666666666666,
+      "always_on_kwh": 203.73227230804304,
+      "policy_kwh": 176.78227230804302
+    },
+    "3373": {
+      "energy_saved_pct": 4.482339773766098,
+      "traffic_at_risk_pct": 0.0,
+      "sleep_hours_pct": 26.785714285714285,
+      "always_on_kwh": 220.86679055304967,
+      "policy_kwh": 210.9667905530497
+    },
+    "4569": {
+      "energy_saved_pct": 18.46269504238475,
+      "traffic_at_risk_pct": 0.0,
+      "sleep_hours_pct": 99.70238095238095,
+      "always_on_kwh": 199.59166262240464,
+      "policy_kwh": 162.74166262240465
+    }
+  }
+}
