@@ -1,0 +1,1 @@
+{"columns": ["group", "hour_of_day", "weekday", "is_weekend", "lag_1", "lag_2", "lag_3", "lag_24", "lag_168", "roll_mean_3", "roll_mean_24", "roll_mean_168", "roll_std_24"], "lags": [1, 2, 3, 24, 168], "rolling": [3, 24, 168]}
